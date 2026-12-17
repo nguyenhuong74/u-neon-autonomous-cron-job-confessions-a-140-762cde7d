@@ -17,7 +17,19 @@ LINE = (
 )
 
 
+def validate(line: str) -> None:
+    """Guard the gate: 1-140 characters, exactly one line.
+
+    Fail loudly before writing anything if a future edit to LINE breaks
+    the single-line / length rule, instead of silently submitting an
+    entry the grader would reject.
+    """
+    assert "\n" not in line and "\r" not in line, "entry must be a single line"
+    assert 1 <= len(line) <= 140, f"entry must be 1-140 chars, got {len(line)}"
+
+
 def main() -> None:
+    validate(LINE)
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     directory = os.path.dirname(output_path)
     if directory:
